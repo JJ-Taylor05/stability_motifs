@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 Usage:
-    python get_mrnas.py <input.csv> --unstable N --stable N --average N
+    python stability_set_formation.py human_halflife_data_sorted.csv --unstable 1539 --stable 1539 --average 1392
 
 Downloads canonical mRNA (cDNA) sequences from Ensembl for gene IDs in
-column 1 of <input.csv>, which must be sorted least-stable (top) to
-most-stable (bottom).
+column 1 of the degradation spreadsheet (Table S2; Agarwal & Kelley 2022), 
+which must be sorted least-stable (top) to most-stable (bottom).
 
 Produces up to five FASTA files:
     unstable_train.fa   — top of CSV,    90% of --unstable target

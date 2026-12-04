@@ -1,10 +1,6 @@
 # stability_motifs
 
-![Version](https://img.shields.io/badge/version-vX.Y.Z-blue)
-![Python](https://img.shields.io/badge/python-X.Y%2B-blue)
-![MEME Suite](https://img.shields.io/badge/MEME%20Suite-X.Y.Z-green)
-
-A pipeline for discovering sequence motifs associated with human mRNA stability, and for scoring those motifs across mRNA regions against measured half-lives.
+A pipeline for discovering sequence motifs associated with human mRNA stability, and for scoring those motifs across mRNA regions against measured half-lives. This repo is a sub-repo of https://github.com/JJ-Taylor05/determinists_of_decay, which contains all code for the project.
 
 ## Contents
 
@@ -15,10 +11,6 @@ A pipeline for discovering sequence motifs associated with human mRNA stability,
 - [Input files](#input-files)
 - [Usage](#usage)
 - [Output](#output)
-- [Notes and limitations](#notes-and-limitations)
-- [Versioning](#versioning)
-- [References](#references)
-- [License](#license)
 
 ## Overview
 
@@ -40,20 +32,21 @@ A pipeline for discovering sequence motifs associated with human mRNA stability,
 
 | Software | Version | Used for |
 |---|---|---|
-| Python | X.Y | Python scripts |
-| requests | X.Y.Z | Ensembl and InterPro requests |
-| Biopython | X.Y | Pairwise protein alignment |
-| NumPy | X.Y.Z | Region assignment |
-| pandas | X.Y.Z | Table processing |
-| MEME Suite (STREME, FIMO) | X.Y.Z | Motif discovery and scanning |
-| Bash, curl | X.Y | `get_all_mrnas.sh` |
+| Python | 3.12.2 | Python scripts |
+| requests | 2.32.3 | Ensembl and InterPro requests |
+| Biopython | 1.87 | Pairwise protein alignment |
+| NumPy | 1.26.4 | Region assignment |
+| pandas | 2.2.2 | Table processing |
+| MEME Suite (STREME, FIMO) | 5.5.9 | Motif discovery and scanning |
+| Bash, curl | 5.2.21 | `get_all_mrnas.sh` |
 
 Internet access to the Ensembl and InterPro REST APIs is required.
 
 | Data source | Release / access date |
 |---|---|
-| Ensembl | Release XXX, accessed YYYY-MM-DD |
-| InterPro / Pfam | Release XXX, accessed YYYY-MM-DD |
+| Ensembl | Release 115, accessed 2026-05-26 |
+| Pfam | Release 38.2, accessed 2026-05-26 |
+| InterPro | Release 108.0, accessed 2026-05-26 |
 
 ## Installation
 
@@ -81,9 +74,7 @@ Install the MEME Suite by following the [official instructions](https://meme-sui
 sequence_id,utr5_start,utr5_end,cds_start,cds_end,utr3_start,utr3_end
 ```
 
-`sequence_id` is an Ensembl transcript ID without a version suffix. Coordinates are relative to the cDNA, 0-based and end-exclusive.
-
-> TODO: describe how this file is generated.
+`sequence_id` is an Ensembl transcript ID without a version suffix. Coordinates are relative to the cDNA, 0-based and end-exclusive. Made from annotations on Ensembl.
 
 ## Usage
 
@@ -150,8 +141,6 @@ The table is processed in five chunks, with up to 10 parallel requests. Genes th
 
 ### 4. Scan for motif occurrences with FIMO
 
-> TODO: confirm these commands and record any non-default settings, such as the p-value threshold.
-
 ```bash
 fimo --oc fimo_stable stable_data/stable_streme_conserv/streme.txt all_mrnas.fa
 fimo --oc fimo_unstable unstable_data/unstable_streme_conserv/streme.txt all_mrnas.fa
@@ -205,27 +194,3 @@ Columns of `motif_scores.tsv`:
 ```
 transcript_id  gene_id  region  ARE_score  PBE_score  polyA_score  half_life
 ```
-
-## Notes and limitations
-
-- Sequences and annotations come from live APIs, so re-running the pipeline at a later date may give different sets.
-- Failed or rate-limited requests cause genes to be skipped, which can also change set membership between runs. Check the warnings.
-- The test sets are reserved for later validation.
-
-## Versioning
-
-This project uses [Semantic Versioning](https://semver.org/).
-
-| Version | Date | Changes |
-|---|---|---|
-| vX.Y.Z | YYYY-MM-DD | Initial release |
-
-## References
-
-- Agarwal V, Kelley DR (2022). The genetic and biochemical determinants of mRNA degradation rates in mammals. *Genome Biology* 23:245. https://doi.org/10.1186/s13059-022-02811-x
-- Bailey TL (2021). STREME: accurate and versatile sequence motif discovery. *Bioinformatics* 37:2834-2840. https://doi.org/10.1093/bioinformatics/btab203
-- Grant CE, Bailey TL, Noble WS (2011). FIMO: scanning for occurrences of a given motif. *Bioinformatics* 27:1017-1018. https://doi.org/10.1093/bioinformatics/btr064
-
-## License
-
-TODO: add a license.
